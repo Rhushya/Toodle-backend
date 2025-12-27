@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialHub - Social Media Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🌐</span>
+                <span class="logo-text">SocialHub</span>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <!-- Navigation items added dynamically -->
+            </nav>
+            <div class="user-info hidden" id="user-info">
+                <!-- Account Switcher -->
+                <div class="account-switcher" id="account-switcher">
+                    <div class="account-switcher-header" onclick="toggleAccountsList()">
+                        <span>Switch Account</span>
+                        <span id="accounts-arrow">▼</span>
+                    </div>
+                    <div class="accounts-list" id="accounts-list">
+                        <!-- Saved accounts loaded dynamically -->
+                    </div>
+                    <button class="add-account-btn" onclick="showAddAccountModal()">
+                        <span>+</span> Add Another Account
+                    </button>
+                </div>
+                <!-- Current user profile -->
+                <div class="user-profile" id="current-user-profile">
+                    <!-- User info added dynamically -->
+                </div>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Auth Section (Login/Register) -->
+            <section class="auth-section" id="auth-section">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h1>Welcome to SocialHub</h1>
+                        <p>Connect, Share, and Discover</p>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form class="auth-form" id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" placeholder="Enter username" value="admin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter password" value="admin123" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                        
+                        <!-- Quick Login Buttons -->
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; text-align: center;">Quick Login (Demo Accounts)</p>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('admin', 'admin123')">Admin</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('john', 'john123')">John</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('jane', 'jane123')">Jane</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('alex', 'alex123')">Alex</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('sarah', 'sarah123')">Sarah</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('bot', 'bot123')">🤖 Bot</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form class="auth-form hidden" id="register-form">
+                        <div class="form-group">
+                            <label for="reg-username">Username</label>
+                            <input type="text" id="reg-username" placeholder="Choose a username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" placeholder="Enter email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-fullname">Full Name</label>
+                            <input type="text" id="reg-fullname" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" placeholder="Create password (min 6 chars)" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    </form>
+
+                    <div class="api-info">
+                        <h3>🚀 Features</h3>
+                        <ul>
+                            <li>✅ JWT Authentication</li>
+                            <li>✅ User Search & Follow</li>
+                            <li>✅ Personalized Feed</li>
+                            <li>✅ Posts with Media</li>
+                            <li>✅ Likes & Comments</li>
+                            <li>✅ Scheduled Posts</li>
+                            <li>✅ Multi-Account Support</li>
+                            <li>🤖 Live Bot (posts every 10s)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section class="dashboard-section hidden" id="dashboard-section">
+                <!-- Feed View -->
+                <div class="view" id="feed-view">
+                    <div class="view-header">
+                        <h2>📰 Your Feed</h2>
+                        <p>Posts from people you follow + your own posts</p>
+                    </div>
+                    <div class="create-post-card">
+                        <textarea id="post-content" placeholder="What's on your mind?"></textarea>
+                        <div class="create-post-actions">
+                            <input type="text" id="post-media-url" placeholder="Media URL (optional)">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="comments-enabled" checked>
+                                Enable comments
+                            </label>
+                            <button class="btn btn-primary" id="create-post-btn">Post</button>
+                        </div>
+                    </div>
+                    <div class="posts-container" id="feed-posts">
+                        <!-- Posts loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Search Users View -->
+                <div class="view hidden" id="search-view">
+                    <div class="view-header">
+                        <h2>🔍 Find People</h2>
+                        <p>Search for users by name or username</p>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search users...">
+                        <button class="btn btn-primary" id="search-btn">Search</button>
+                    </div>
+                    <div class="users-container" id="search-results">
+                        <!-- Search results loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- My Posts View -->
+                <div class="view hidden" id="my-posts-view">
+                    <div class="view-header">
+                        <h2>📝 My Posts</h2>
+                        <p>All posts you've created</p>
+                    </div>
+                    <div class="posts-container" id="my-posts">
+                        <!-- User's posts loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Following View -->
+                <div class="view hidden" id="following-view">
+                    <div class="view-header">
+                        <h2>👥 Following</h2>
+                        <p>People you follow</p>
+                    </div>
+                    <div class="users-container" id="following-list">
+                        <!-- Following list loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Followers View -->
+                <div class="view hidden" id="followers-view">
+                    <div class="view-header">
+                        <h2>🌟 Followers</h2>
+                        <p>People who follow you</p>
+                    </div>
+                    <div class="users-container" id="followers-list">
+                        <!-- Followers list loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Scheduled Posts View -->
+                <div class="view hidden" id="scheduled-view">
+                    <div class="view-header">
+                        <h2>⏰ Scheduled Posts</h2>
+                        <p>Posts scheduled for future publishing</p>
+                    </div>
+                    <div class="create-scheduled-card">
+                        <textarea id="scheduled-content" placeholder="Write your scheduled post..."></textarea>
+                        <div class="create-post-actions">
+                            <input type="datetime-local" id="scheduled-time">
+                            <button class="btn btn-primary" id="create-scheduled-btn">Schedule Post</button>
+                        </div>
+                    </div>
+                    <div class="posts-container" id="scheduled-posts">
+                        <!-- Scheduled posts loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Profile View -->
+                <div class="view hidden" id="profile-view">
+                    <div class="view-header">
+                        <h2>👤 My Profile</h2>
+                    </div>
+                    <div class="profile-card" id="profile-card">
+                        <!-- Profile loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal hidden" id="post-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Post detail loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Account Modal -->
+    <div class="modal hidden" id="add-account-modal" onclick="if(event.target===this)hideAddAccountModal()">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="modal-close" onclick="hideAddAccountModal()">&times;</button>
+            <div class="modal-body">
+                <h3 style="margin-bottom: 24px; font-size: 23px; font-weight: 700;">Add Account</h3>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="add-username" placeholder="Enter username">
+                </div>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label>Password</label>
+                    <input type="password" id="add-password" placeholder="Enter password">
+                </div>
+                <button class="btn btn-primary btn-full" style="margin-top: 16px;" onclick="addNewAccount()">Add Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- All JavaScript is in app.js - no duplicate code here -->
+    <script src="app.js"></script>
+</body>
+</html>
